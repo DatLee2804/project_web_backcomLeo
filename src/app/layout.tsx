@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    shortcut: ["/icon.png"],
-    apple: [{ url: "/icon.png", type: "image/png" }],
+    icon: [{ url: "/icon.png?v=2", type: "image/png" }],
+    shortcut: ["/icon.png?v=2"],
+    apple: [{ url: "/icon.png?v=2", type: "image/png" }],
   },
   openGraph: {
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.slogan}`,

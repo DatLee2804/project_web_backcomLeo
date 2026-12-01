@@ -38,9 +38,9 @@ export function constructMetadata({
     description,
     metadataBase: new URL(SITE_CONFIG.domain),
     icons: {
-      icon: [{ url: "/icon.png", type: "image/png" }],
-      shortcut: ["/icon.png"],
-      apple: [{ url: "/icon.png", type: "image/png" }],
+      icon: [{ url: "/icon.png?v=2", type: "image/png" }],
+      shortcut: ["/icon.png?v=2"],
+      apple: [{ url: "/icon.png?v=2", type: "image/png" }],
     },
     alternates: {
       canonical: canonicalUrl,
