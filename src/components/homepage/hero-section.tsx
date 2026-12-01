@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Building2,
   Coins,
   Film,
@@ -23,6 +24,106 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const STAT_ICONS = [Building2, Coins, Layers, Users];
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M13.5 21v-7.6h2.55l.38-2.96H13.5V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46c-.27-.04-1.2-.12-2.28-.12-2.26 0-3.8 1.38-3.8 3.91v2.19H7.9v2.96h2.56V21h3.04Z" />
+    </svg>
+  );
+}
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.18 8.18 0 0 0 4.78 1.52V6.84a4.85 4.85 0 0 1-1.02-.15Z" />
+    </svg>
+  );
+}
+
+function ZaloIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M16 4C9.373 4 4 8.701 4 14.5c0 3.09 1.527 5.868 3.956 7.785-.16 1.564-.74 3.093-1.45 4.022-.18.236.026.57.316.512 1.884-.376 4.063-1.158 5.453-2.063A13.4 13.4 0 0 0 16 25c6.627 0 12-4.701 12-10.5S22.627 4 16 4Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+      />
+      <text
+        x="16"
+        y="19.5"
+        textAnchor="middle"
+        fill="currentColor"
+        fontSize="10.5"
+        fontWeight="900"
+        fontFamily="system-ui, -apple-system, sans-serif"
+        letterSpacing="-0.4"
+      >
+        Zalo
+      </text>
+    </svg>
+  );
+}
+
+const LEO_SOCIALS = [
+  {
+    id: "facebook",
+    name: "Facebook",
+    handle: "Mr Leo Official",
+    href: "https://www.facebook.com/share/1CSTh9QnuT/?mibextid=wwXIfr",
+    Icon: FacebookIcon,
+    badgeClass:
+      "bg-gradient-to-br from-[#2E89FF] to-[#1459D9] text-white shadow-[0_0_20px_rgba(24,119,242,0.55)]",
+    cardGlow:
+      "border-[#1877F2]/35 hover:border-[#3B9BFF]/80 hover:shadow-[0_14px_34px_-10px_rgba(24,119,242,0.55)]",
+    dotClass: "bg-[#4FA3FF]",
+    floatDelay: "0s",
+    shimmerDelay: "0s",
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@backcommrleo",
+    href: "https://www.tiktok.com/@backcommrleo",
+    Icon: TikTokIcon,
+    badgeClass:
+      "bg-gradient-to-br from-[#161B26] to-[#07090F] text-white ring-1 ring-[#25F4EE]/55 shadow-[0_0_20px_rgba(254,44,85,0.42)] [&>svg]:drop-shadow-[-1.5px_-1px_0_#25F4EE] [&>svg]:[filter:drop-shadow(-1.5px_-1px_0_#25F4EE)_drop-shadow(1.5px_1px_0_#FE2C55)]",
+    cardGlow:
+      "border-[#FE2C55]/35 hover:border-[#25F4EE]/75 hover:shadow-[0_14px_34px_-10px_rgba(254,44,85,0.45)]",
+    dotClass: "bg-[#FE2C55]",
+    floatDelay: "0.65s",
+    shimmerDelay: "1.4s",
+  },
+  {
+    id: "zalo",
+    name: "Zalo",
+    handle: "0938.323.830",
+    href: "https://zalo.me/0938323830",
+    Icon: ZaloIcon,
+    badgeClass:
+      "bg-gradient-to-br from-[#00A8FF] to-[#0068FF] text-white shadow-[0_0_20px_rgba(0,136,255,0.55)]",
+    cardGlow:
+      "border-[#00A8FF]/40 hover:border-[#5CE6FF]/85 hover:shadow-[0_14px_34px_-10px_rgba(0,168,255,0.55)]",
+    dotClass: "bg-[#5CE6FF]",
+    floatDelay: "1.3s",
+    shimmerDelay: "2.8s",
+  },
+] as const;
 
 interface HeroSectionProps {
   heroContent?: HomePageCmsContent["hero"];
@@ -144,6 +245,68 @@ export function HeroSection({
                   </div>
                 );
               })}
+            </div>
+
+            {/* Official Social Channels — Floating Animated Cards */}
+            <div className="mt-7">
+              <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-light shadow-[0_0_8px_#5CE6FF]" />
+                Kết nối trực tiếp với Mr Leo
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {LEO_SOCIALS.map((social) => {
+                  const SocialIcon = social.Icon;
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ animationDelay: social.floatDelay }}
+                      className={cn(
+                        "animate-social-float group relative flex items-center gap-3 overflow-hidden rounded-2xl border bg-gradient-to-br from-[#0A1A30]/92 via-[#071324]/95 to-[#050C18]/98 px-3.5 py-3 shadow-[0_12px_28px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03]",
+                        social.cardGlow
+                      )}
+                    >
+                      {/* Animated light shimmer sweep */}
+                      <span
+                        aria-hidden="true"
+                        style={{ animationDelay: social.shimmerDelay }}
+                        className="animate-social-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                      />
+
+                      {/* Brand Icon Badge */}
+                      <span
+                        className={cn(
+                          "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110",
+                          social.badgeClass
+                        )}
+                      >
+                        <SocialIcon className="h-5 w-5" />
+                        <span
+                          className={cn(
+                            "absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-[#071324]",
+                            social.dotClass
+                          )}
+                        />
+                      </span>
+
+                      {/* Label & Handle */}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-heading text-sm font-bold text-ink-primary">
+                            {social.name}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-light" />
+                        </div>
+                        <div className="truncate text-[11px] font-medium text-ink-secondary">
+                          {social.handle}
+                        </div>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
