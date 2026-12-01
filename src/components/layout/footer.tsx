@@ -46,13 +46,13 @@ export function Footer() {
           {/* Column 1: Brand */}
           <div className="lg:col-span-4">
             <Link href="/" className="group inline-flex items-center gap-3">
-              <span className="inline-flex h-12 items-center overflow-hidden rounded-xl border border-gold/45 bg-[#162029] px-2 py-1 shadow-[0_0_18px_rgba(0,194,255,0.2)] transition-transform duration-200 group-hover:scale-[1.02]">
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/45 bg-[#F0F6FC] shadow-[0_0_18px_rgba(0,194,255,0.2)] transition-transform duration-200 group-hover:scale-105">
                 <Image
                   src="/images/brand/leo-logo.png"
                   alt="Logo thương hiệu Leo Trading - Backcom Mr Leo"
-                  width={206}
-                  height={81}
-                  className="h-full w-auto object-contain"
+                  width={88}
+                  height={88}
+                  className="h-full w-full object-cover"
                 />
               </span>
               <div>

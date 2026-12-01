@@ -79,15 +79,20 @@ export function LoginCard({
   return (
     <Card className="tech-glass-panel mx-auto w-full max-w-md border-line-strong p-6 sm:p-8">
       <div className="flex items-center justify-between">
-        <span className="inline-flex h-10 items-center overflow-hidden rounded-xl border border-gold/40 bg-[#162029] px-2 py-1">
-          <Image
-            src="/images/brand/leo-logo.png"
-            alt="Leo Trading - Backcom Mr Leo"
-            width={160}
-            height={63}
-            className="h-full w-auto object-contain"
-          />
-        </span>
+        <div className="flex items-center gap-2.5">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/45 bg-[#F0F6FC] shadow-[0_0_14px_rgba(0,194,255,0.2)]">
+            <Image
+              src="/images/brand/leo-logo.png"
+              alt="Leo Trading - Backcom Mr Leo"
+              width={80}
+              height={80}
+              className="h-full w-full object-cover"
+            />
+          </span>
+          <span className="font-heading text-sm font-extrabold tracking-wider text-ink-primary">
+            BACKCOM <span className="text-gold-gradient">MR LEO</span>
+          </span>
+        </div>
         <div className="flex items-center gap-1.5">
           <Badge variant="gold">MEMBER &amp; ADMIN</Badge>
           <ShieldCheck className="h-4 w-4 text-gold" />
@@ -250,15 +255,20 @@ export function RegisterCard(_props: { googleConfigured?: boolean }) {
   return (
     <Card className="tech-glass-panel mx-auto w-full max-w-md border-line-strong p-6 sm:p-8">
       <div className="flex items-center justify-between">
-        <span className="inline-flex h-10 items-center overflow-hidden rounded-xl border border-gold/40 bg-[#162029] px-2 py-1">
-          <Image
-            src="/images/brand/leo-logo.png"
-            alt="Leo Trading - Backcom Mr Leo"
-            width={160}
-            height={63}
-            className="h-full w-auto object-contain"
-          />
-        </span>
+        <div className="flex items-center gap-2.5">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/45 bg-[#F0F6FC] shadow-[0_0_14px_rgba(0,194,255,0.2)]">
+            <Image
+              src="/images/brand/leo-logo.png"
+              alt="Leo Trading - Backcom Mr Leo"
+              width={80}
+              height={80}
+              className="h-full w-full object-cover"
+            />
+          </span>
+          <span className="font-heading text-sm font-extrabold tracking-wider text-ink-primary">
+            BACKCOM <span className="text-gold-gradient">MR LEO</span>
+          </span>
+        </div>
         <div className="flex items-center gap-1.5">
           <Badge variant="gold">CREATE ACCOUNT</Badge>
           <ShieldCheck className="h-4 w-4 text-gold" />

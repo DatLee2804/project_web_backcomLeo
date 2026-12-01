@@ -41,12 +41,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/brand/leo-logo-full.jpg",
-        width: 491,
-        height: 229,
+        url: "/images/brand/og-cover.png",
+        width: 1024,
+        height: 389,
         alt: `${SITE_CONFIG.name} - ${SITE_CONFIG.slogan}`,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.slogan}`,
+    description: SITE_CONFIG.description,
+    images: ["/images/brand/og-cover.png"],
   },
 };
 

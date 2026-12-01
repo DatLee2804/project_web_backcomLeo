@@ -215,7 +215,7 @@ export function Header() {
             href="/"
             className="group flex shrink-0 items-center gap-2.5 focus:outline-none"
           >
-            <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-gold/50 bg-[#162029] shadow-[0_0_18px_rgba(0,194,255,0.28)] transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11">
+            <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-gold/50 bg-[#F0F6FC] shadow-[0_0_18px_rgba(0,194,255,0.28)] transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11">
               <Image
                 src="/images/brand/leo-emblem.png"
                 alt="Logo thương hiệu Backcom Mr Leo"

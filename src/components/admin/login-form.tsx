@@ -68,15 +68,20 @@ export function AdminLoginForm({
 
         <Card className="border-line-strong p-7 sm:p-8">
           <div className="flex items-center justify-between">
-            <span className="inline-flex h-10 items-center overflow-hidden rounded-xl border border-gold/40 bg-[#162029] px-2 py-1">
-              <Image
-                src="/images/brand/leo-logo.png"
-                alt="Leo Trading"
-                width={160}
-                height={63}
-                className="h-full w-auto object-contain"
-              />
-            </span>
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/45 bg-[#F0F6FC] shadow-[0_0_14px_rgba(0,194,255,0.2)]">
+                <Image
+                  src="/images/brand/leo-logo.png"
+                  alt="Backcom Mr Leo"
+                  width={80}
+                  height={80}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="font-heading text-sm font-extrabold tracking-wider text-ink-primary">
+                BACKCOM <span className="text-gold-gradient">MR LEO</span>
+              </span>
+            </div>
             <Badge variant="gold">ADMIN PORTAL</Badge>
           </div>
 

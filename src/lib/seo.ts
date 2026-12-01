@@ -54,9 +54,9 @@ export function constructMetadata({
       type: "website",
       images: [
         {
-          url: "/images/hero/og-cover.svg",
-          width: 1200,
-          height: 630,
+          url: "/images/brand/og-cover.png",
+          width: 1024,
+          height: 389,
           alt: `${SITE_CONFIG.name} - ${SITE_CONFIG.slogan}`,
         },
       ],
@@ -65,7 +65,7 @@ export function constructMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/images/hero/og-cover.svg"],
+      images: ["/images/brand/og-cover.png"],
     },
     robots: noIndex
       ? { index: false, follow: false }
