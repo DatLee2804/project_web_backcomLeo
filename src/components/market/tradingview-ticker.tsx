@@ -69,6 +69,9 @@ export function TradingViewTicker({
       <div
         ref={containerRef}
         className="tradingview-widget-container min-h-[72px] w-full"
+        // Trang dùng color-scheme: dark; nếu iframe (light) khác scheme với
+        // trang, Chrome sẽ tô nền trắng cho iframe. Đặt "light" để nền trong suốt.
+        style={{ colorScheme: "light" }}
       />
       <p className="mt-2 text-right text-[11px] text-ink-muted">
         Dữ liệu giá bởi{" "}
