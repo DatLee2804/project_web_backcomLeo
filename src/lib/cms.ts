@@ -7,6 +7,7 @@ import type {
   Broker,
   LeadStatus,
   LeadSubmission,
+  MarketTickerSettings,
   MasterTrader,
   SitePagesContent,
   TradingIndicator,
@@ -18,6 +19,7 @@ import { tradingRobots as seedRobots } from "@/data/robots";
 import { masterTraders as seedMasters } from "@/data/masters";
 import { brokers as seedBrokers } from "@/data/brokers";
 import { defaultSitePagesContent } from "@/data/site-pages";
+import { defaultMarketTickerSettings } from "@/data/market-ticker";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 
 interface LocalCmsDatabase {
@@ -28,6 +30,7 @@ interface LocalCmsDatabase {
   leads: LeadSubmission[];
   users: AppUser[];
   pages?: SitePagesContent;
+  marketTicker?: MarketTickerSettings;
 }
 
 const LOCAL_DB_PATH = path.join(process.cwd(), "data", "local-cms-db.json");
@@ -81,6 +84,7 @@ async function readLocalDb(): Promise<LocalCmsDatabase> {
       brokers: parsed.brokers ?? defaults.brokers,
       leads: parsed.leads ?? [],
       users: parsed.users ?? [],
+      marketTicker: parsed.marketTicker,
       pages: parsed.pages
         ? {
             home: { ...defaults.pages!.home, ...parsed.pages.home },
@@ -1092,4 +1096,80 @@ export async function saveSitePagesContent(
   await writeLocalDb(db);
   purgeCmsCache();
   return content;
+}
+
+
+// ============================================================================
+// 8. MARKET TICKER (BẢNG GIÁ TRADINGVIEW TRÊN TRANG CHỦ)
+// ============================================================================
+const MARKET_TICKER_PAGE_KEY = "market_ticker";
+
+function mergeMarketTicker(
+  remote: Partial<MarketTickerSettings> | undefined | null
+): MarketTickerSettings {
+  if (!remote) return structuredClone(defaultMarketTickerSettings);
+  return {
+    ...defaultMarketTickerSettings,
+    ...remote,
+    symbols: Array.isArray(remote.symbols)
+      ? remote.symbols
+      : structuredClone(defaultMarketTickerSettings.symbols),
+  };
+}
+
+export async function getMarketTickerSettingsAdmin(): Promise<MarketTickerSettings> {
+  const sb = getSupabaseAdmin();
+  if (sb) {
+    const { data, error } = await sb
+      .from("cms_pages")
+      .select("payload")
+      .eq("page_key", MARKET_TICKER_PAGE_KEY)
+      .maybeSingle();
+    if (!error) {
+      return mergeMarketTicker(
+        data?.payload as Partial<MarketTickerSettings> | undefined
+      );
+    }
+  }
+  const local = await readLocalDb();
+  return mergeMarketTicker(local.marketTicker);
+}
+
+const getCachedMarketTickerSettings = unstable_cache(
+  async (): Promise<MarketTickerSettings> => getMarketTickerSettingsAdmin(),
+  ["cms-market-ticker"],
+  { tags: [CMS_CACHE_TAG], revalidate: 300 }
+);
+
+export async function getMarketTickerSettings(): Promise<MarketTickerSettings> {
+  return getCachedMarketTickerSettings();
+}
+
+export async function saveMarketTickerSettings(
+  settings: MarketTickerSettings
+): Promise<MarketTickerSettings> {
+  const sb = getSupabaseAdmin();
+  if (sb) {
+    const { error } = await sb.from("cms_pages").upsert(
+      {
+        page_key: MARKET_TICKER_PAGE_KEY,
+        payload: settings,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "page_key" }
+    );
+    if (error) {
+      throw new Error(
+        `Không thể lưu bảng giá lên Supabase (${error.message}). Hãy chạy phần bảng cms_pages trong supabase/schema.sql.`
+      );
+    }
+    purgeCmsCache();
+    return settings;
+  }
+
+  const db = await readLocalDb();
+  db.marketTicker = settings;
+  await writeLocalDb(db);
+  purgeCmsCache();
+  return settings;
 }

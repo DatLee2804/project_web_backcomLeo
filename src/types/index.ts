@@ -387,3 +387,21 @@ export interface SitePagesContent {
   brokersPage: BrokersPageCmsContent;
 }
 
+
+// ---------------------------------------------------------------------------
+// Bảng giá thị trường (TradingView widget) — cấu hình trong Admin
+// ---------------------------------------------------------------------------
+export interface MarketTickerSymbol {
+  /** Mã TradingView đầy đủ, ví dụ "OANDA:XAUUSD". */
+  symbol: string;
+  /** Tên hiển thị trên website. */
+  label: string;
+}
+
+export interface MarketTickerSettings {
+  enabled: boolean;
+  title: string;
+  /** "cards": các ô giá cố định; "tape": dải giá chạy ngang. */
+  displayMode: "cards" | "tape";
+  symbols: MarketTickerSymbol[];
+}
