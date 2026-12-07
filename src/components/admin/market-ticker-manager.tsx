@@ -228,7 +228,8 @@ export function MarketTickerManager({
             2. Mã đang hiển thị ({settings.symbols.length}/{MAX_SYMBOLS})
           </h2>
           <span className="text-xs text-ink-muted">
-            Dùng mũi tên để đổi thứ tự. Có thể sửa tên hiển thị.
+            Dùng mũi tên để đổi thứ tự. Có thể sửa tên hiển thị. Kiểu ô giá
+            hiện 4 ô mỗi hàng trên máy tính, nên chọn 4, 8 hoặc 12 mã cho đẹp.
           </span>
         </div>
         {settings.symbols.length === 0 ? (
