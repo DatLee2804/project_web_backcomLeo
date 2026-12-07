@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Activity,
   BarChart2,
   Bot,
   Building2,
@@ -38,6 +39,11 @@ const ADMIN_NAV = [
     href: "/admin/pages",
     label: "Nội Dung Trang Chủ",
     icon: FileEdit,
+  },
+  {
+    href: "/admin/market-ticker",
+    label: "Bảng giá Thị trường",
+    icon: Activity,
   },
   {
     href: "/admin/brokers",
