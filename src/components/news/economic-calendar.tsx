@@ -89,9 +89,15 @@ function ValueCell({
 
 interface EconomicCalendarProps {
   events: CalendarEvent[];
+  /** Giới hạn chiều cao bảng (cuộn bên trong) và tự cuộn tới tin sắp diễn ra. */
+  compact?: boolean;
 }
 
-export function EconomicCalendar({ events }: EconomicCalendarProps) {
+export function EconomicCalendar({
+  events,
+  compact = false,
+}: EconomicCalendarProps) {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
   const currencies = React.useMemo(
     () => Array.from(new Set(events.map((e) => e.currency))).sort(),
     [events]
@@ -136,6 +142,18 @@ export function EconomicCalendar({ events }: EconomicCalendarProps) {
     if (now === null) return null;
     return filtered.find((e) => e.timestamp >= now)?.id ?? null;
   }, [filtered, now]);
+
+  // Ở chế độ compact, cuộn bảng tới tin sắp diễn ra (chỉ cuộn trong khung bảng).
+  React.useEffect(() => {
+    if (!compact || !nextUpId || !scrollRef.current) return;
+    const container = scrollRef.current;
+    const row = container.querySelector<HTMLElement>(
+      `[data-event-id="${nextUpId}"]`
+    );
+    if (row) {
+      container.scrollTop = Math.max(0, row.offsetTop - 48);
+    }
+  }, [compact, nextUpId]);
 
   const groups = React.useMemo(() => {
     const map = new Map<string, CalendarEvent[]>();
@@ -241,10 +259,16 @@ export function EconomicCalendar({ events }: EconomicCalendarProps) {
       </div>
 
       {/* Bảng lịch */}
-      <div className="overflow-x-auto rounded-card border border-line bg-card/60">
+      <div
+        ref={scrollRef}
+        className={cn(
+          "relative overflow-x-auto rounded-card border border-line bg-card/60",
+          compact && "max-h-[520px] overflow-y-auto"
+        )}
+      >
         <table className="w-full min-w-[680px] border-collapse text-sm">
           <thead>
-            <tr className="border-b border-line bg-[#0B1B30] text-[11px] uppercase tracking-wider text-ink-secondary">
+            <tr className="sticky top-0 z-10 border-b border-line bg-[#0B1B30] text-[11px] uppercase tracking-wider text-ink-secondary">
               <th className="px-3 py-2.5 text-left font-semibold">Ngày</th>
               <th className="px-3 py-2.5 text-left font-semibold">
                 <span className="inline-flex items-center gap-1">
@@ -283,6 +307,7 @@ export function EconomicCalendar({ events }: EconomicCalendarProps) {
                 return (
                   <tr
                     key={e.id}
+                    data-event-id={e.id}
                     className={cn(
                       "border-b border-line/60 transition-colors hover:bg-card-hover/60",
                       i === 0 && "border-t border-t-line",
