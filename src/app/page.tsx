@@ -11,6 +11,7 @@ import { WithVsWithoutSection } from "@/components/homepage/with-vs-without-sect
 import { EcosystemSection } from "@/components/homepage/ecosystem-section";
 import { MasterPerformanceSection } from "@/components/homepage/master-performance-section";
 import { CommunitySection } from "@/components/homepage/community-section";
+import { EconomicCalendarSection } from "@/components/homepage/economic-calendar-section";
 import { BackcomCalculator } from "@/components/backcom/backcom-calculator";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
@@ -53,6 +54,11 @@ export default async function HomePage() {
 
       {/* HORIZONTAL SCROLLING BROKER LOGOS MARQUEE */}
       <BrokerLogoMarquee brokersList={brokers} />
+
+      {/* ECONOMIC CALENDAR – TIN TỨC FOREX TRONG TUẦN */}
+      <ScrollReveal>
+        <EconomicCalendarSection />
+      </ScrollReveal>
 
       {/* HIGH-TECH 3-NODE BACKCOM LOOP */}
       <ScrollReveal>
