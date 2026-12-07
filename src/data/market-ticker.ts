@@ -28,11 +28,15 @@ export const defaultMarketTickerSettings: MarketTickerSettings = {
   enabled: true,
   title: "GIÁ THỊ TRƯỜNG TRỰC TIẾP",
   displayMode: "cards",
+  // 8 mã = 2 hàng đầy đủ (4 ô/hàng) trên màn hình máy tính.
   symbols: [
     { symbol: "OANDA:XAUUSD", label: "Vàng (XAU/USD)" },
+    { symbol: "OANDA:XAGUSD", label: "Bạc (XAG/USD)" },
     { symbol: "BITSTAMP:BTCUSD", label: "Bitcoin" },
+    { symbol: "BITSTAMP:ETHUSD", label: "Ethereum" },
     { symbol: "TVC:USOIL", label: "Dầu WTI" },
     { symbol: "OANDA:NAS100USD", label: "NAS100" },
+    { symbol: "OANDA:US30USD", label: "US30 (Dow Jones)" },
     { symbol: "FX:EURUSD", label: "EUR/USD" },
   ],
 };
