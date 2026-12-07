@@ -97,6 +97,10 @@ export const mainNavigation: NavItem[] = [
     ],
   },
   {
+    title: "Tin tức",
+    href: "/news",
+  },
+  {
     title: "Cộng đồng",
     href: "/community",
   },
@@ -110,6 +114,7 @@ export const footerLinks = {
     { title: "Công cụ tính Backcom", href: "/tools/calculator" },
     { title: "Công cụ Trading (Indicators)", href: "/tools" },
     { title: "Bot Trading (EA MT5)", href: "/robots" },
+    { title: "Tin tức & Lịch kinh tế", href: "/news" },
   ],
   company: [
     { title: "Copy Trading", href: "/copy-trading" },
