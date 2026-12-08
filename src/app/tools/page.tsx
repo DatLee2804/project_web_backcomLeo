@@ -124,7 +124,7 @@ export default async function ToolsPage() {
               <ol className="mt-4 space-y-3 text-sm text-ink-secondary">
                 <li>
                   <strong className="text-ink-primary">Bước 1:</strong> Liên kết
-                  tài khoản giao dịch với một trong 5 sàn đối tác của Backcom Mr
+                  tài khoản giao dịch với một trong 6 sàn đối tác của Backcom Mr
                   Leo.
                 </li>
                 <li>

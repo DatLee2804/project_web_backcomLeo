@@ -556,6 +556,7 @@ const DEFAULT_BROKER_REFERRAL_URLS: Record<string, string> = {
     "https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB21878722_MT&utm_medium=Open+Account&utm_source=link&lp=https%3a%2f%2fmy.tickmill.com%2fvi%2fsign-up%2f",
   fxpro: "https://direct-vn.pro/vi/partner/NpoV4phV?platform=web",
   bcr: "https://thebcrglobal.com/sign-up?code=RACK7PO3W6D&siteId=5&lang=vi-vn",
+  gtcfx: "https://web.mygtc.app/login/register?ref=pj3rWsRA",
 };
 
 function normalizeBrokerLogo(broker: Broker): Broker {
@@ -580,7 +581,7 @@ export async function getAllBrokersAdmin(): Promise<Broker[]> {
       .order("sort_order", { ascending: true });
 
     if (!error && data && data.length > 0) {
-      return data.map((row) =>
+      const mapped = data.map((row) =>
         normalizeBrokerLogo({
           ...(row.payload as Broker),
           slug: row.slug,
@@ -588,6 +589,50 @@ export async function getAllBrokersAdmin(): Promise<Broker[]> {
           priorityOrder: row.sort_order,
         })
       );
+
+      // One-time auto-seed for newly added GTCFX broker when upgrading an existing Supabase DB
+      if (!mapped.some((b) => b.slug === "gtcfx")) {
+        const gtcfxSeed = seedBrokers.find((b) => b.slug === "gtcfx");
+        if (gtcfxSeed) {
+          const { data: marker } = await sb
+            .from("cms_pages")
+            .select("page_key")
+            .eq("page_key", "seed_gtcfx_v1")
+            .maybeSingle();
+
+          if (!marker) {
+            const payloadToSave: Broker = {
+              ...gtcfxSeed,
+              isPublished: true,
+              priorityOrder: gtcfxSeed.priorityOrder || 6,
+            };
+            const { error: seedErr } = await sb.from("cms_brokers").upsert(
+              {
+                slug: payloadToSave.slug,
+                is_published: true,
+                sort_order: payloadToSave.priorityOrder,
+                payload: payloadToSave,
+                updated_at: new Date().toISOString(),
+              },
+              { onConflict: "slug" }
+            );
+            if (!seedErr) {
+              await sb.from("cms_pages").upsert(
+                {
+                  page_key: "seed_gtcfx_v1",
+                  payload: { seededAt: new Date().toISOString() },
+                  updated_at: new Date().toISOString(),
+                },
+                { onConflict: "page_key" }
+              );
+              mapped.push(normalizeBrokerLogo(payloadToSave));
+              mapped.sort((a, b) => a.priorityOrder - b.priorityOrder);
+            }
+          }
+        }
+      }
+
+      return mapped;
     }
   }
   const local = await readLocalDb();

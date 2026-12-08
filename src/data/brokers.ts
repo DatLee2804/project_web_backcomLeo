@@ -497,6 +497,106 @@ export const brokers: Broker[] = [
     ],
     status: "pending",
   },
+  {
+    slug: "gtcfx",
+    name: "GTCFX",
+    shortName: "GTCFX",
+    logo: "/images/brokers/gtcfx-logo.webp",
+    featured: false,
+    priorityOrder: 6,
+    badge: "GLOBAL PARTNER",
+    tagline: "Đối tác sàn giao dịch toàn cầu — Trusted | Regulated | Global",
+    shortDescription:
+      "Sàn giao dịch quốc tế GTCFX thuộc hệ sinh thái Backcom Mr Leo, hỗ trợ đa dạng sản phẩm Forex, Kim loại quý, Chỉ số và cơ chế hoàn phí minh bạch.",
+    overview: [
+      "GTCFX là đối tác sàn giao dịch quốc tế trong hệ sinh thái Backcom Mr Leo, cung cấp môi trường giao dịch Forex và CFD đa tài sản cho nhà giao dịch cá nhân và hệ thống giao dịch tự động.",
+      "Khi đăng ký tài khoản thông qua liên kết đối tác chính thức của Backcom Mr Leo, nhà giao dịch được hưởng trọn vẹn điều kiện giao dịch tiêu chuẩn của sàn GTCFX đồng thời nhận hoàn phí (Backcom) minh bạch trên mỗi khối lượng giao dịch phát sinh.",
+      "Đội ngũ Backcom Mr Leo hỗ trợ kiểm tra trạng thái liên kết tài khoản, tư vấn lựa chọn loại tài khoản phù hợp với chiến lược giao dịch Vàng/Forex và đồng hành kỹ thuật 1-1.",
+    ],
+    categories: ["Forex", "Metals", "Indices", "Crypto"],
+    platforms: ["MT4", "MT5"],
+    platformsStatus: "confirmed",
+    platformsNote: "Hỗ trợ nền tảng giao dịch tiêu chuẩn MetaTrader 4 & MetaTrader 5",
+    accountsTableLabel: "Standard / ECN (Đang cập nhật)",
+    accounts: [
+      {
+        id: "gtcfx-standard",
+        name: "Tài khoản Standard (Mặc định)",
+        code: "STD",
+        isDefault: true,
+        description:
+          "Tài khoản tiêu chuẩn phù hợp với phần lớn nhà giao dịch Forex & Vàng kết nối nhận hoàn phí qua Backcom Mr Leo.",
+        goldSpread: null,
+        commission: null,
+        minDeposit: null,
+        leverage: null,
+        status: "pending",
+      },
+      {
+        id: "gtcfx-ecn",
+        name: "Tài khoản Raw / ECN",
+        code: "ECN",
+        isDefault: false,
+        description:
+          "Cấu trúc spread thấp dành cho nhà giao dịch tần suất cao hoặc vận hành Robot EA.",
+        goldSpread: null,
+        commission: null,
+        minDeposit: null,
+        leverage: null,
+        status: "pending",
+      },
+    ],
+    tradingProducts: [
+      {
+        code: "FOREX",
+        name: "Ngoại hối (Forex CFD)",
+        symbolExample: "EURUSD, GBPUSD, USDJPY",
+        description: "Các cặp tiền tệ chính, cặp chéo với thanh khoản cao.",
+      },
+      {
+        code: "METALS",
+        name: "Kim loại quý (Spot Metals)",
+        symbolExample: "XAUUSD, XAGUSD",
+        description: "Giao dịch Vàng và Bạc với điều kiện khớp lệnh ổn định.",
+      },
+      {
+        code: "INDICES",
+        name: "Chỉ số & Năng lượng CFD",
+        symbolExample: "US30, NAS100, USOIL",
+        description: "Mở rộng danh mục giao dịch chỉ số quốc tế và dầu thô.",
+      },
+    ],
+    tradingConditions: [
+      { label: "Nền tảng giao dịch", value: "MT4 / MT5" },
+      { label: "Loại tài khoản", value: "Standard / ECN (Đang cập nhật chi tiết)", isPending: true },
+      { label: "Spread & Commission", value: "Đang cập nhật", isPending: true },
+      { label: "Liên kết đối tác IB", value: "Đăng ký trực tiếp qua link Backcom Mr Leo" },
+    ],
+    rebateConfig: brokerRebateConfigs.gtcfx,
+    rebateTableLabel: "Liên hệ / Đang cập nhật",
+    referralUrl: "https://web.mygtc.app/login/register?ref=pj3rWsRA",
+    trustReviews: createPendingTrustReviews("GTCFX"),
+    highlights: [
+      "Đăng ký nhanh trực tiếp qua liên kết đối tác chính thức của Backcom Mr Leo",
+      "Hỗ trợ nền tảng giao dịch phổ biến MT4 và MT5",
+      "Tối ưu chi phí giao dịch dài hạn với cơ chế hoàn phí Backcom minh bạch",
+    ],
+    faqs: [
+      {
+        id: "gtcfx-register-link",
+        question: "Làm thế nào để mở tài khoản GTCFX nhận Backcom Mr Leo?",
+        answer:
+          "Bạn chỉ cần nhấn nút Mở tài khoản tại trang này để đăng ký trực tiếp qua liên kết đối tác chính thức của Backcom Mr Leo, sau đó gửi ID tài khoản cho đội ngũ hỗ trợ để xác nhận kích hoạt hoàn phí.",
+      },
+      {
+        id: "gtcfx-security",
+        question: "Kiểm tra liên kết GTCFX có cần cung cấp mật khẩu không?",
+        answer:
+          "Tuyệt đối không. Đội ngũ Backcom Mr Leo chỉ cần ID tài khoản (Account Number) để kiểm tra trên hệ thống đối tác, không bao giờ yêu cầu mật khẩu giao dịch hay mật khẩu đăng nhập.",
+      },
+    ],
+    status: "pending",
+  },
 ];
 
 export function getBrokerBySlug(slug: string): Broker | undefined {

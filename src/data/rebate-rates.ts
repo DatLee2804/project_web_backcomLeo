@@ -179,5 +179,42 @@ export const brokerRebateConfigs: Record<Broker["slug"], BrokerRebateConfig> = {
       },
     ],
   },
+  gtcfx: {
+    defaultMethod: "PER_LOT",
+    payoutFrequency: null,
+    payoutMethod: null,
+    officialStatus: "pending",
+    policySummary:
+      "Hoàn phí tại GTCFX được áp dụng cho các tài khoản mở mới hoặc liên kết dưới mã đối tác Backcom Mr Leo. Biểu phí chi tiết theo từng hạng tài khoản và sản phẩm đang được cập nhật chính thức.",
+    symbolRules: [
+      {
+        symbol: "XAUUSD",
+        label: "XAUUSD (Gold / Vàng)",
+        officialRate: null,
+        demoSuggestedRate: 5,
+        unitLabel: "USD / Lot tiêu chuẩn",
+        method: "PER_LOT",
+        note: "Chưa cập nhật biểu phí chính thức cho tài khoản GTCFX; hỗ trợ tính thử minh họa.",
+      },
+      {
+        symbol: "EURUSD",
+        label: "EURUSD (Forex Majors)",
+        officialRate: null,
+        demoSuggestedRate: 5,
+        unitLabel: "USD / Lot tiêu chuẩn",
+        method: "PER_LOT",
+        note: "Chưa cập nhật biểu phí chính thức cho tài khoản GTCFX.",
+      },
+      {
+        symbol: "GBPUSD",
+        label: "GBPUSD (Forex Majors)",
+        officialRate: null,
+        demoSuggestedRate: 5,
+        unitLabel: "USD / Lot tiêu chuẩn",
+        method: "PER_LOT",
+        note: "Chưa cập nhật biểu phí chính thức cho tài khoản GTCFX.",
+      },
+    ],
+  },
 };
 

@@ -31,7 +31,7 @@ export const revalidate = 300;
 export const metadata = constructMetadata({
   title: "Hệ sinh thái Forex Rebate, Sàn giao dịch & Công cụ Trading",
   description:
-    "Tối ưu chi phí giao dịch Forex cùng Backcom Mr Leo. Kết nối 5 sàn giao dịch đối tác (ưu tiên Austex STD05), công cụ tính hoàn phí, Robot EA và cộng đồng Trader Việt Nam.",
+    "Tối ưu chi phí giao dịch Forex cùng Backcom Mr Leo. Kết nối 6 sàn giao dịch đối tác (ưu tiên Austex STD05), công cụ tính hoàn phí, Robot EA và cộng đồng Trader Việt Nam.",
   path: "/",
 });
 

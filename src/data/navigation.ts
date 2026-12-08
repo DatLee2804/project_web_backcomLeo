@@ -63,10 +63,16 @@ export const mainNavigation: NavItem[] = [
           "Hướng dẫn liên kết tài khoản, cổng đăng nhập BCR và tra cứu hoàn phí.",
       },
       {
+        title: "GTCFX",
+        href: "/brokers/gtcfx",
+        description:
+          "Đối tác sàn giao dịch toàn cầu hỗ trợ MT4/MT5 và cơ chế hoàn phí minh bạch.",
+      },
+      {
         title: "Xem tất cả sàn giao dịch",
         href: "/brokers",
         description:
-          "So sánh chi tiết 5 sàn đối tác trong hệ sinh thái Backcom Mr Leo.",
+          "So sánh chi tiết 6 sàn đối tác trong hệ sinh thái Backcom Mr Leo.",
       },
     ],
   },

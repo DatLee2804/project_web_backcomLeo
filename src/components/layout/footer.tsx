@@ -67,7 +67,7 @@ export function Footer() {
 
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-secondary">
               Hệ sinh thái công nghệ hỗ trợ nhà giao dịch tối ưu chi phí qua cơ
-              chế hoàn phí Forex (Rebate/Backcom), kết nối 5 sàn giao dịch đối
+              chế hoàn phí Forex (Rebate/Backcom), kết nối 6 sàn giao dịch đối
               tác, bộ chỉ báo kỹ thuật, Robot EA và cộng đồng Trading kỷ luật.
             </p>
 

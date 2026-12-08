@@ -108,7 +108,7 @@ export default async function AboutPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               "1. Forex Rebate / Backcom",
-              "2. Broker Partnership (5 Sàn)",
+              "2. Broker Partnership (6 Sàn)",
               "3. Trading Tools & Indicators",
               "4. Robot Trading (MT5 EA)",
               "5. Copy Trade Analytics",
@@ -137,7 +137,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-7">
               <Card className="h-full p-7">
                 <h2 className="font-heading text-xl font-bold text-ink-primary">
-                  Mạng lưới 5 Sàn giao dịch Đối tác
+                  Mạng lưới 6 Sàn giao dịch Đối tác
                 </h2>
                 <p className="mt-2 text-sm text-ink-secondary">
                   Hệ thống tích hợp 5 đối tác sàn giao dịch, trong đó ưu tiên

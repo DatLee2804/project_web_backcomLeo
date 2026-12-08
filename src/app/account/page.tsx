@@ -41,7 +41,7 @@ export default async function AccountPage() {
       icon: Calculator,
     },
     {
-      title: "Kết nối 5 Sàn Đối tác",
+      title: "Kết nối 6 Sàn Đối tác",
       desc: "Xem cấu hình Austex STD05, Exness, Tickmill, FxPro và BCR.",
       href: "/brokers",
       icon: Building2,

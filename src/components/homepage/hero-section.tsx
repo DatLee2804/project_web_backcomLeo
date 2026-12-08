@@ -138,7 +138,7 @@ export function HeroSection({
 }: HeroSectionProps) {
   const hero = heroContent ?? defaultSitePagesContent.home.hero;
   const reel = promoVideo ?? defaultSitePagesContent.home.promoVideo;
-  const capsuleBrokers = (brokersList ?? getOrderedBrokers()).slice(0, 5);
+  const capsuleBrokers = (brokersList ?? getOrderedBrokers()).slice(0, 6);
 
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = React.useState(true);

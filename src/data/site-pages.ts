@@ -12,7 +12,7 @@ export const defaultSitePagesContent: SitePagesContent = {
       ctaHref: "/brokers/austex",
     },
     hero: {
-      eyebrow: "Hệ sinh thái 5 Sàn • Tối ưu phí giao dịch Forex",
+      eyebrow: "Hệ sinh thái 6 Sàn • Tối ưu phí giao dịch Forex",
       titleLine1: "TRADE SMARTER.",
       titleLine2: "GET MORE BACK.",
       description:
@@ -24,7 +24,7 @@ export const defaultSitePagesContent: SitePagesContent = {
       floatingTagTitle: "Austex STD05",
       floatingTagSub: "XAUUSD Spread: 36",
       stats: [
-        { value: "5", label: "BROKER PARTNERS" },
+        { value: "6", label: "BROKER PARTNERS" },
         { value: "STD05", label: "AUSTEX DEFAULT" },
         { value: "MT5 / TV", label: "EA & INDICATORS" },
         { value: "VI-VN", label: "TRADER COMMUNITY" },
@@ -47,7 +47,7 @@ export const defaultSitePagesContent: SitePagesContent = {
       paragraph2:
         "Khi bạn kết nối tài khoản dưới mã đối tác Backcom Mr Leo, điều kiện khớp lệnh tại sàn được giữ nguyên minh bạch, trong khi phần hoa hồng IB phát sinh trên mỗi Lot đóng lệnh sẽ được luân chuyển hoàn lại về cho bạn theo chính sách từng sàn.",
       footnote:
-        "Miễn phí tham gia • Không hỏi mật khẩu giao dịch • 5 Sàn đối tác",
+        "Miễn phí tham gia • Không hỏi mật khẩu giao dịch • 6 Sàn đối tác",
     },
     community: {
       badge: "TRADER & PARTNER HUB",
