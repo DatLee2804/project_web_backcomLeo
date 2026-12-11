@@ -13,6 +13,7 @@ import {
   Database,
   FileEdit,
   LineChart,
+  Newspaper,
   RefreshCw,
   Users,
 } from "lucide-react";
@@ -27,6 +28,7 @@ interface DashboardOverviewProps {
     robots: number;
     masters: number;
     brokers: number;
+    blogPosts?: number;
     totalLeads: number;
     newLeads: number;
   };
@@ -90,6 +92,14 @@ export function DashboardOverview({
       href: "/admin/brokers",
       cta: "Thêm / Xóa / Sửa Sàn",
       icon: Building2,
+    },
+    {
+      label: "Blog & Bài viết Phân tích",
+      count: counts.blogPosts ?? 0,
+      badge: "Mục Tin tức",
+      href: "/admin/blog",
+      cta: "Viết & Đăng bài Blog",
+      icon: Newspaper,
     },
     {
       label: "Chỉ báo Indicator",

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/lib/seo";
 import {
+  getLiveBlogPosts,
   getLiveBrokers,
   getLiveIndicators,
   getLiveMasters,
@@ -13,11 +14,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.domain;
   const now = new Date();
 
-  const [brokers, indicators, robots, masters] = await Promise.all([
+  const [brokers, indicators, robots, masters, blogPosts] = await Promise.all([
     getLiveBrokers(),
     getLiveIndicators(),
     getLiveRobots(),
     getLiveMasters(),
+    getLiveBlogPosts(),
   ]);
 
   const staticRoutes = [
@@ -75,11 +77,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${baseUrl}/news/${post.slug}`,
+    lastModified: post.updatedAt ? new Date(post.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticEntries,
     ...brokerEntries,
     ...robotEntries,
     ...indicatorEntries,
     ...masterEntries,
+    ...blogEntries,
   ];
 }

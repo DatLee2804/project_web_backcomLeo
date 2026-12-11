@@ -405,3 +405,30 @@ export interface MarketTickerSettings {
   displayMode: "cards" | "tape";
   symbols: MarketTickerSymbol[];
 }
+
+// ---------------------------------------------------------------------------
+// Blog & Phân tích thị trường — quản lý trong Admin, hiển thị tại /news
+// ---------------------------------------------------------------------------
+export type BlogCategory =
+  | "Phân tích thị trường"
+  | "Blog cá nhân"
+  | "Kiến thức Trading"
+  | "Tin hệ sinh thái";
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Nội dung bài viết (hỗ trợ đoạn văn phân tách dòng trống, tiêu đề ##, danh sách - ). */
+  content: string;
+  category: BlogCategory;
+  coverImage: string;
+  authorName: string;
+  tags: string[];
+  readTimeMinutes: number;
+  featured?: boolean;
+  isPublished: boolean;
+  publishedAt: string;
+  updatedAt: string;
+}

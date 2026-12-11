@@ -4,6 +4,7 @@ import { randomUUID } from "crypto";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import type {
   AppUser,
+  BlogPost,
   Broker,
   LeadStatus,
   LeadSubmission,
@@ -20,6 +21,7 @@ import { masterTraders as seedMasters } from "@/data/masters";
 import { brokers as seedBrokers } from "@/data/brokers";
 import { defaultSitePagesContent } from "@/data/site-pages";
 import { defaultMarketTickerSettings } from "@/data/market-ticker";
+import { defaultBlogPosts } from "@/data/blog";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 
 interface LocalCmsDatabase {
@@ -31,6 +33,7 @@ interface LocalCmsDatabase {
   users: AppUser[];
   pages?: SitePagesContent;
   marketTicker?: MarketTickerSettings;
+  blogPosts?: BlogPost[];
 }
 
 const LOCAL_DB_PATH = path.join(process.cwd(), "data", "local-cms-db.json");
@@ -85,6 +88,7 @@ async function readLocalDb(): Promise<LocalCmsDatabase> {
       leads: parsed.leads ?? [],
       users: parsed.users ?? [],
       marketTicker: parsed.marketTicker,
+      blogPosts: parsed.blogPosts,
       pages: parsed.pages
         ? {
             home: { ...defaults.pages!.home, ...parsed.pages.home },
@@ -1217,4 +1221,120 @@ export async function saveMarketTickerSettings(
   await writeLocalDb(db);
   purgeCmsCache();
   return settings;
+}
+
+// ============================================================================
+// 9. BLOG & PHÂN TÍCH THỊ TRƯỜNG (QUẢN LÝ TRONG ADMIN, HIỂN THỊ TẠI /news)
+// ============================================================================
+const BLOG_POSTS_PAGE_KEY = "blog_posts";
+
+function sortBlogPosts(posts: BlogPost[]): BlogPost[] {
+  return [...posts].sort((a, b) => {
+    const tA = Date.parse(a.publishedAt || a.updatedAt) || 0;
+    const tB = Date.parse(b.publishedAt || b.updatedAt) || 0;
+    return tB - tA;
+  });
+}
+
+async function readBlogPostsRaw(): Promise<BlogPost[]> {
+  const sb = getSupabaseAdmin();
+  if (sb) {
+    const { data, error } = await sb
+      .from("cms_pages")
+      .select("payload")
+      .eq("page_key", BLOG_POSTS_PAGE_KEY)
+      .maybeSingle();
+    if (!error && data?.payload && Array.isArray(data.payload)) {
+      return sortBlogPosts(data.payload as BlogPost[]);
+    }
+    if (!error && !data) {
+      return sortBlogPosts(structuredClone(defaultBlogPosts));
+    }
+  }
+  const local = await readLocalDb();
+  if (Array.isArray(local.blogPosts)) {
+    return sortBlogPosts(local.blogPosts);
+  }
+  return sortBlogPosts(structuredClone(defaultBlogPosts));
+}
+
+async function writeBlogPostsRaw(posts: BlogPost[]): Promise<BlogPost[]> {
+  const sorted = sortBlogPosts(posts);
+  const sb = getSupabaseAdmin();
+  if (sb) {
+    const { error } = await sb.from("cms_pages").upsert(
+      {
+        page_key: BLOG_POSTS_PAGE_KEY,
+        payload: sorted,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "page_key" }
+    );
+    if (error) {
+      throw new Error(
+        `Không thể lưu bài viết Blog lên Supabase (${error.message}). Hãy kiểm tra bảng cms_pages trong supabase/schema.sql.`
+      );
+    }
+    purgeCmsCache();
+    return sorted;
+  }
+
+  const db = await readLocalDb();
+  db.blogPosts = sorted;
+  await writeLocalDb(db);
+  purgeCmsCache();
+  return sorted;
+}
+
+export async function getAllBlogPostsAdmin(): Promise<BlogPost[]> {
+  return readBlogPostsRaw();
+}
+
+const getCachedLiveBlogPosts = unstable_cache(
+  async (): Promise<BlogPost[]> => {
+    const all = await readBlogPostsRaw();
+    return all.filter((post) => post.isPublished !== false);
+  },
+  ["cms-live-blog-posts"],
+  { tags: [CMS_CACHE_TAG], revalidate: 300 }
+);
+
+export async function getLiveBlogPosts(): Promise<BlogPost[]> {
+  return getCachedLiveBlogPosts();
+}
+
+export async function getLiveBlogPostBySlug(
+  slug: string
+): Promise<BlogPost | undefined> {
+  const posts = await getLiveBlogPosts();
+  return posts.find((post) => post.slug === slug);
+}
+
+export async function upsertBlogPost(post: BlogPost): Promise<BlogPost> {
+  const existing = await readBlogPostsRaw();
+  const nowIso = new Date().toISOString();
+  const normalized: BlogPost = {
+    ...post,
+    id: post.id || `blog-${post.slug}`,
+    publishedAt: post.publishedAt || nowIso,
+    updatedAt: nowIso,
+  };
+
+  const idx = existing.findIndex(
+    (p) => p.slug === normalized.slug || p.id === normalized.id
+  );
+  if (idx >= 0) {
+    existing[idx] = normalized;
+  } else {
+    existing.unshift(normalized);
+  }
+
+  await writeBlogPostsRaw(existing);
+  return normalized;
+}
+
+export async function deleteBlogPost(slug: string): Promise<void> {
+  const existing = await readBlogPostsRaw();
+  const next = existing.filter((p) => p.slug !== slug);
+  await writeBlogPostsRaw(next);
 }

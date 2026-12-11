@@ -14,7 +14,8 @@ interface ImageUploadFieldProps {
     | "masters"
     | "brokers"
     | "pages"
-    | "videos";
+    | "videos"
+    | "blog";
   acceptVideo?: boolean;
   helperText?: string;
 }

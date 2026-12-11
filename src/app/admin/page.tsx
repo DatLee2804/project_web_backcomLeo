@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import {
+  getAllBlogPostsAdmin,
   getAllBrokersAdmin,
   getAllIndicatorsAdmin,
   getAllLeadsAdmin,
@@ -27,7 +28,7 @@ export default async function AdminHomePage() {
     redirect("/admin/login");
   }
 
-  const [storageInfo, indicators, robots, masters, brokers, leads] =
+  const [storageInfo, indicators, robots, masters, brokers, leads, blogPosts] =
     await Promise.all([
       getCmsStorageInfo(),
       getAllIndicatorsAdmin(),
@@ -35,6 +36,7 @@ export default async function AdminHomePage() {
       getAllMastersAdmin(),
       getAllBrokersAdmin(),
       getAllLeadsAdmin(),
+      getAllBlogPostsAdmin(),
     ]);
 
   const newLeads = leads.filter((l) => l.status === "new").length;
@@ -51,6 +53,7 @@ export default async function AdminHomePage() {
           robots: robots.length,
           masters: masters.length,
           brokers: brokers.length,
+          blogPosts: blogPosts.length,
           totalLeads: leads.length,
           newLeads,
         }}

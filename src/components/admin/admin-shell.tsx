@@ -15,6 +15,7 @@ import {
   LayoutDashboard,
   LineChart,
   LogOut,
+  Newspaper,
   UserCheck,
   Users,
 } from "lucide-react";
@@ -44,6 +45,11 @@ const ADMIN_NAV = [
     href: "/admin/market-ticker",
     label: "Bảng giá Thị trường",
     icon: Activity,
+  },
+  {
+    href: "/admin/blog",
+    label: "Blog & Bài viết",
+    icon: Newspaper,
   },
   {
     href: "/admin/brokers",
